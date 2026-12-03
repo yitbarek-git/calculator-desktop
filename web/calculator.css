@@ -23,56 +23,106 @@ body {
   background-color: hsl(0, 0%, 15%);
 }
 
+#display-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 24%;
+  min-height: 110px;
+  padding: 12px 20px;
+  background-color: hsl(0, 0%, 20%);
+}
+
+#expression-preview {
+  min-height: 22px;
+  text-align: right;
+  font-size: clamp(0.9rem, 2vh, 1.3rem);
+  color: hsl(0, 0%, 65%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 #display {
   width: 100%;
-  height: 120px;
   text-align: right;
-  font-size: 3rem;
-  padding: 20px;
+  font-size: clamp(2.2rem, 5vh, 4.2rem);
+  font-weight: 600;
   border: none;
   outline: none;
-  background-color: hsl(0, 0%, 20%);
+  background: transparent;
   color: white;
+}
+
+#display::placeholder {
+  color: hsl(0, 0%, 45%);
 }
 
 #buttons {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  padding: 15px;
+  grid-template-rows: repeat(7, 1fr);
+  gap: clamp(6px, 1.2vh, 14px);
+  padding: clamp(10px, 1.8vh, 22px);
 }
 
 button {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
-  /* Rounded square keys like Windows 11 Calculator (or 50% for circles) */
+  border-radius: 10px;
   border: none;
   background-color: hsl(0, 0%, 10%);
   color: white;
-  font-size: 1.6rem;
-  font-weight: bold;
+  font-size: clamp(1.1rem, 2.4vh, 1.8rem);
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.08s ease, transform 0.05s ease;
 }
 
 button:hover {
-  background-color: hsl(0, 0%, 30%);
+  background-color: hsl(0, 0%, 26%);
 }
 
-button:active {
+button:active,
+button.key-active {
   background-color: hsl(0, 63%, 51%);
+  transform: scale(0.97);
 }
 
-.operator-btn {
+.sci-btn {
+  background-color: hsl(0, 0%, 18%);
+  color: hsl(0, 0%, 90%);
+  font-size: clamp(1rem, 2.1vh, 1.5rem);
+}
+
+.sci-btn:hover {
+  background-color: hsl(0, 0%, 28%);
+}
+
+.action-btn {
+  background-color: hsl(0, 45%, 28%);
+  color: #ffd6d6;
+}
+
+.action-btn:hover {
+  background-color: hsl(0, 55%, 38%);
+}
+
+.operator-btn,
+.equals-btn {
   background-color: hsl(63, 88%, 52%);
   color: black;
 }
 
-.operator-btn:hover {
+.operator-btn:hover,
+.equals-btn:hover {
   background-color: hsl(63, 95%, 80%);
 }
 
-.operator-btn:active {
+.operator-btn:active,
+.operator-btn.key-active,
+.equals-btn:active,
+.equals-btn.key-active {
   background-color: hsl(63, 95%, 95%);
 }

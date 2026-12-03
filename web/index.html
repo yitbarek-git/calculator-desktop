@@ -3,47 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Functioning Calculator</title>
+    <title>Calculator</title>
     <link rel="stylesheet" href="calculator.css">
 </head>
 <body>
 
 <div id="calculator">
-    <input id="display" type="text" readonly >
+    <div id="display-wrapper">
+        <div id="expression-preview"></div>
+        <input id="display" type="text" placeholder="0" readonly>
+    </div>
 
     <div id="buttons">
-        <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
+        <!-- Row 1: Clear, Delete, Parentheses -->
+        <button onclick="clearDisplay()" class="action-btn" data-key="Escape">C</button>
+        <button onclick="deleteLast()" class="action-btn" data-key="Backspace">⌫</button>
+        <button onclick="appendToDisplay('(')" class="sci-btn" data-key="(">(</button>
+        <button onclick="appendToDisplay(')')" class="sci-btn" data-key=")">)</button>
 
-        <button onclick="appendToDisplay('1')">1</button>
-        <button onclick="appendToDisplay('2')">2</button>
-        <button onclick="appendToDisplay('3')">3</button>
+        <!-- Row 2: Real Math Functions -->
+        <button onclick="appendToDisplay('√(')" class="sci-btn" data-key="r">√</button>
+        <button onclick="applySquare()" class="sci-btn">x²</button>
+        <button onclick="appendToDisplay('^')" class="sci-btn" data-key="^">xʸ</button>
+        <button onclick="appendToDisplay('π')" class="sci-btn" data-key="p">π</button>
 
-        <button onclick="appendToDisplay('-')" class="operator-btn">-</button>
+        <!-- Row 3: Trig, Log, Percent, Divide -->
+        <button onclick="appendToDisplay('sin(')" class="sci-btn" data-key="s">sin</button>
+        <button onclick="appendToDisplay('cos(')" class="sci-btn" data-key="o">cos</button>
+        <button onclick="appendToDisplay('%')" class="sci-btn" data-key="%">%</button>
+        <button onclick="appendToDisplay('÷')" class="operator-btn" data-key="/">÷</button>
 
-        <button onclick="appendToDisplay('4')">4</button>
-        <button onclick="appendToDisplay('5')">5</button>
-        <button onclick="appendToDisplay('6')">6</button>
+        <!-- Row 4 -->
+        <button onclick="appendToDisplay('7')" data-key="7">7</button>
+        <button onclick="appendToDisplay('8')" data-key="8">8</button>
+        <button onclick="appendToDisplay('9')" data-key="9">9</button>
+        <button onclick="appendToDisplay('×')" class="operator-btn" data-key="*">×</button>
 
-        <button onclick="appendToDisplay('*')" class="operator-btn">*</button>
+        <!-- Row 5 -->
+        <button onclick="appendToDisplay('4')" data-key="4">4</button>
+        <button onclick="appendToDisplay('5')" data-key="5">5</button>
+        <button onclick="appendToDisplay('6')" data-key="6">6</button>
+        <button onclick="appendToDisplay('-')" class="operator-btn" data-key="-">−</button>
 
-        <button onclick="appendToDisplay('7')">7</button>
-        <button onclick="appendToDisplay('8')">8</button>
-        <button onclick="appendToDisplay('9')">9</button>
+        <!-- Row 6 -->
+        <button onclick="appendToDisplay('1')" data-key="1">1</button>
+        <button onclick="appendToDisplay('2')" data-key="2">2</button>
+        <button onclick="appendToDisplay('3')" data-key="3">3</button>
+        <button onclick="appendToDisplay('+')" class="operator-btn" data-key="+">+</button>
 
-        <button onclick="appendToDisplay('/')" class="operator-btn">/</button>
-
-        <button onclick="appendToDisplay('0')">0</button>
-        <button onclick="appendToDisplay('00')">00</button>
-        
-
-        
-        <button onclick="appendToDisplay('.')">.</button>
-        <button onclick="appendToDisplay('%')" class="operator-btn">%</button>
-        <button onclick="calculate()">=</button>
-
-
-        <button onclick="clearDisplay()" class="operator-btn">C</button>
-        <button onclick="deleteLast()" class="operator-btn">⌫</button>
+        <!-- Row 7 -->
+        <button onclick="toggleSign()">+/-</button>
+        <button onclick="appendToDisplay('0')" data-key="0">0</button>
+        <button onclick="appendToDisplay('.')" data-key=".">.</button>
+        <button onclick="calculate()" class="equals-btn" data-key="Enter">=</button>
     </div>
 </div>
 
