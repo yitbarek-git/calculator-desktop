@@ -1,21 +1,27 @@
+import ctypes
 import sys
 from pathlib import Path
 
 import webview
 
 
-def get_html_path() -> Path:
-    """Return the bundled calculator page in development and packaged builds."""
+def get_base_dir() -> Path:
+    """Return the bundled base directory in development and packaged builds."""
     if getattr(sys, 'frozen', False):
-        base_dir = Path(sys._MEIPASS)
-    else:
-        base_dir = Path(__file__).resolve().parent
-
-    return base_dir / 'web' / 'index.html'
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent
 
 
 if __name__ == '__main__':
-    html_file = get_html_path()
+    # Force Windows 11 taskbar to use your app's icon instead of the default Python square
+    if sys.platform == 'win32':
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            'yitbarek.calculator.desktop.1'
+        )
+
+    base_dir = get_base_dir()
+    html_file = base_dir / 'web' / 'index.html'
+    icon_file = base_dir / 'assets' / 'calculator.ico'
 
     webview.create_window(
         title='Calculator',
@@ -24,4 +30,4 @@ if __name__ == '__main__':
         height=620,
         resizable=False,
     )
-    webview.start()
+    webview.start(icon=str(icon_file) if icon_file.exists() else None)
