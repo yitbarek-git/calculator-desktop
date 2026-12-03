@@ -12,8 +12,12 @@ def get_base_dir() -> Path:
     return Path(__file__).resolve().parent
 
 
+def disable_context_menu(window: webview.Window) -> None:
+    """Prevent right-click 'Inspect / Reload' browser menus."""
+    window.evaluate_js("document.addEventListener('contextmenu', e => e.preventDefault());")
+
+
 if __name__ == '__main__':
-    # Force Windows 11 taskbar to use your app's icon instead of the default Python square
     if sys.platform == 'win32':
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
             'yitbarek.calculator.desktop.1'
@@ -23,11 +27,16 @@ if __name__ == '__main__':
     html_file = base_dir / 'web' / 'index.html'
     icon_file = base_dir / 'assets' / 'calculator.ico'
 
-    webview.create_window(
+    window = webview.create_window(
         title='Calculator',
         url=html_file.as_uri(),
-        width=400,
-        height=620,
+        width=360,
+        height=560,
         resizable=False,
+        background_color='#262626',
     )
-    webview.start(icon=str(icon_file) if icon_file.exists() else None)
+    window.events.loaded += lambda: disable_context_menu(window)
+    webview.start(
+        icon=str(icon_file) if icon_file.exists() else None,
+        debug=False,
+    )

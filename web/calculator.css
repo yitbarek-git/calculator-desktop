@@ -1,32 +1,42 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
 body {
   margin: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: hsl(0, 0%, 15%);
+  overflow: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 #calculator {
-  font-family: arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
   background-color: hsl(0, 0%, 15%);
-  border-radius: 15px;
-  width: 90%;
-  max-width: 400px;
-  overflow: hidden;
 }
 
 #display {
   width: 100%;
-  text-align: left;
-  font-size: 2.5rem;
-  padding: 15px;
+  height: 120px;
+  text-align: right;
+  font-size: 3rem;
+  padding: 20px;
   border: none;
+  outline: none;
   background-color: hsl(0, 0%, 20%);
   color: white;
-  box-sizing: border-box;
 }
 
 #buttons {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
@@ -35,12 +45,13 @@ body {
 
 button {
   width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  height: 100%;
+  border-radius: 12px;
+  /* Rounded square keys like Windows 11 Calculator (or 50% for circles) */
   border: none;
   background-color: hsl(0, 0%, 10%);
   color: white;
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: bold;
   cursor: pointer;
 }
@@ -59,9 +70,9 @@ button:active {
 }
 
 .operator-btn:hover {
-  background-color: hsl(63, 95%, 90%);
+  background-color: hsl(63, 95%, 80%);
 }
 
 .operator-btn:active {
-  background-color: hsl(63, 95%, 100%);
+  background-color: hsl(63, 95%, 95%);
 }
